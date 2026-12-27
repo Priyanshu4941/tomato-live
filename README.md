@@ -145,4 +145,4 @@ Copy [.env.example](.env.example) to `.env`, set the database and signing values
 
 ## AI usage log
 
-OpenAI Codex assisted with the dispatch design, TypeScript implementation, demo, documentation and local tests. The [support classifier](src/support.ts) runs locally.
+OpenAI Codex assisted with dispatch design, backend and demo implementation, testing, and documentation.
