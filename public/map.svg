@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="492" viewBox="0 0 840 492" preserveAspectRatio="none">
+  <defs>
+    <pattern id="blocks" width="132" height="96" patternUnits="userSpaceOnUse">
+      <rect width="132" height="96" fill="#f0eee8"/>
+      <g fill="#e8e6df">
+        <path d="M6 6h24v14H17v13H6ZM36 7h22v26H36ZM72 9h23v26H72ZM102 7h24v29h-12V20h-12Z"/>
+        <rect x="8" y="51" width="50" height="33" rx="3"/>
+        <path d="M71 53h14v24h19v10H71ZM93 53h30v35h-13V63H93Z"/>
+      </g>
+      <path d="M0 0H132V96H0ZM0 43H132M65 0V96" fill="none" stroke="#fffefa" stroke-width="5"/>
+    </pattern>
+    <pattern id="east" href="#blocks" patternTransform="translate(15 37) rotate(-12)"/>
+    <pattern id="north" href="#blocks" patternTransform="rotate(19) scale(1.16)"/>
+    <pattern id="grove" width="36" height="29" patternUnits="userSpaceOnUse">
+      <g fill="#b3d6ac"><circle r="5" cx="6" cy="7"/><circle r="3.6" cx="22" cy="21"/></g>
+    </pattern>
+    <path id="park" d="M0 79L53 41L138 71L179 118L157 189L109 229L60 204L0 213Z"/>
+    <path id="garden" d="M561 329L635 307L670 337L722 307L790 306L838 324V424L773 416L720 463L637 478L588 399Z"/>
+    <path id="main" d="M-20 244Q82 252 168 210T291 160L388 145L541 119Q610 105 638 37L661-20M318-30L290 99L268 159V334L255 397L259 520M-20 451L260 397L397 383L532 330L717 279L875 245M0 21L169 79L202 120L181 208L176 286V366L166 424L195 523M487-20L498 93L525 203L543 321L569 406L590 512M843 42L731 84L698 154L721 278L755 509"/>
+    <path id="minor" d="M-5 285H388V203H525L574 154H698L840 116M-20 366H176M388 204V145M268 203H388M388 286L388 383L437 504M698 154L630 249L642 300M176 333H268M91 368L114 419M265 338H388M460 211V354M544 322L671 284M118 225V285M317 156L319 57L353 0M180 178L268 195"/>
+    <path id="highway" d="M-23 487C122 443 271 514 397 434C548 337 554 281 695 247Q811 219 864 173"/>
+  </defs>
+  <rect width="840" height="492" fill="url(#blocks)"/>
+  <path d="M0 0H487L497 123L269 161L176 210L0 241Z" fill="url(#north)"/>
+  <path d="M493 0H840V492H583L526 203Z" fill="url(#east)"/>
+  <g fill="#cfe5c2">
+    <use href="#park"/><use href="#garden"/>
+    <path d="M353 15H480L486 89L397 110L337 86Z"/>
+    <path d="M7 300H65V350H7ZM283 302H353V327H283ZM459 402L529 370L557 464L493 481Z"/>
+    <path d="M745 14H829V68L768 81Z"/>
+  </g>
+  <g fill="url(#grove)"><use href="#park"/><use href="#garden"/></g>
+  <g stroke="#faf9dd" stroke-width="4" fill="none">
+    <path d="M0 101L80 139L125 71M109 227L80 139L177 121M0 202L80 139M344 54L413 76L458 12M595 405L686 374L778 329M673 325L688 385L660 467"/>
+  </g>
+  <path d="M680 356C704 348 712 313 744 318S800 336 832 332L850 412C775 383 749 449 713 439Q688 433 701 388C709 369 652 373 680 356Z" fill="#addbe6"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#main" stroke="#e3dfd6" stroke-width="16"/><use href="#main" stroke="#fff" stroke-width="13"/>
+    <use href="#minor" stroke="#fff" stroke-width="11"/>
+    <use href="#highway" stroke="#fff" stroke-width="18"/>
+    <use href="#highway" stroke="#f6d299" stroke-width="10"/>
+    <use href="#highway" stroke="#ffedc7" stroke-width="2"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#838883" font-size="12">
+    <text x="85" y="160" fill="#517951" font-style="italic" font-weight="bold">Cubbon Park</text>
+    <text x="395" y="55" fill="#517951" font-style="italic">Stadium</text>
+    <text x="741" y="379" fill="#497d8d" font-style="italic">Ulsoor Lake</text>
+    <text transform="translate(375 136) rotate(-9)">Mahatma Gandhi Road</text>
+    <text transform="translate(525 324) rotate(-20)">Richmond Road</text>
+    <text transform="translate(246 406) rotate(-10)">Residency Road</text>
+    <text transform="translate(714 198) rotate(79)">Trinity Road</text>
+    <text transform="translate(277 88) rotate(-76)">Museum Road</text>
+    <text x="411" y="252" letter-spacing="2" font-size="13" fill="#89867d" font-weight="bold">ASHOK NAGAR</text>
+    <text x="602" y="76" letter-spacing="2" font-size="12" fill="#8b887a" font-weight="bold">TRINITY</text>
+    <text x="335" y="464" letter-spacing="2" font-size="13" fill="#8b887a" font-weight="bold">LANGFORD</text>
+  </g>
+  <g fill="#fff" stroke="#bcbab5" stroke-width="2">
+    <circle cx="271" cy="162" r="5"/><circle cx="393" cy="383" r="5"/><circle cx="543" cy="323" r="5"/>
+  </g>
+</svg>

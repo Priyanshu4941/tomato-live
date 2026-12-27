@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: tomato-live
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.24.0"
+      - key: NODE_ENV
+        value: production
+      - key: ENABLE_EVAL
+        value: "true"
+      - key: DB_NAME
+        value: tomato_live
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        value: ops@example.test
+      - key: ADMIN_PASSWORD
+        generateValue: true

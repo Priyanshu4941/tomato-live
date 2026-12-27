@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tomato Live · Dispatch console</title>
+    <link rel="icon" href="/tomato.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+      <symbol id="signal" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5" /></symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M5 7h14l2 14H3L5 7ZM8 10V6a4 4 0 0 1 8 0v4" />
+      </symbol>
+      <symbol id="store" viewBox="0 0 24 24">
+        <path d="M4 11v10h16V11M3 9l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9 21v-6h6v6" />
+      </symbol>
+      <symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10h-6v-7H9v7H3Z" /></symbol>
+      <symbol id="rider" viewBox="0 0 24 24">
+        <circle cx="5" cy="17" r="3.2" />
+        <circle cx="19" cy="17" r="3.2" />
+        <path d="M5 17h8l3-6M19 17l-4-12h-3M3 10h6l3 7M5 10V7H2" />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="3" />
+        <circle cx="18" cy="18" r="3" />
+        <path d="M9 6h8a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8" />
+      </symbol>
+      <symbol id="message" viewBox="0 0 24 24">
+        <path d="M5 4h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z" />
+        <path d="M8 10h8m-8 4h5" />
+      </symbol>
+    </svg>
+    <header>
+      <nav class="wrap">
+        <a href="/" class="brand"
+          ><img src="/tomato.svg" alt="" width="37" height="37" />Tomato<span>Live</span></a
+        >
+        <span class="health" id="health">Connecting</span>
+        <a class="docs" href="/docs" target="_blank" rel="noopener"
+          ><svg><use href="#book" /></svg>API docs<svg><use href="#arrow" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <h1>Dispatch console</h1>
+          <p>Follow a test order from the kitchen to the customer's door.</p>
+        </div>
+        <button class="primary" id="run" disabled>
+          <svg viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z" fill="currentColor" /></svg>
+          <span>Run delivery</span>
+        </button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div class="layout">
+        <section class="card main-map" aria-label="Delivery route">
+          <div class="map">
+            <div id="scene">
+              <svg class="route" viewBox="0 0 840 492" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M92 366H176V286H268" stroke="#46494c" stroke-width="4" stroke-dasharray="5 8" />
+                <path d="M268 286H388V203H525L574 154H698" stroke="white" stroke-width="11" />
+                <path d="M268 286H388V203H525L574 154H698" stroke="#ea422d" stroke-width="6" />
+                <circle cx="268" cy="286" r="8" fill="white" stroke="#ed462e" stroke-width="5" />
+                <circle cx="698" cy="154" r="8" fill="white" stroke="#222a2b" stroke-width="5" />
+              </svg>
+              <div class="pin pickup">
+                <span
+                  ><svg><use href="#store" /></svg
+                ></span>
+                <div>Rasa Kitchen<small>Pickup</small></div>
+              </div>
+              <div class="pin drop">
+                <span
+                  ><svg><use href="#home" /></svg
+                ></span>
+                <div>Maple House<small>Drop-off</small></div>
+              </div>
+              <div class="bike" id="bike" title="Simulated rider">
+                <svg><use href="#rider" /></svg>
+              </div>
+            </div>
+            <span class="maplabel"><i></i>Bengaluru <b>·</b> Demo route</span>
+            <div class="zoom">
+              <button aria-label="Zoom in" id="plus">+</button>
+              <button aria-label="Zoom out" id="minus" disabled>−</button>
+            </div>
+            <small class="credit">Illustrative map</small>
+          </div>
+          <div class="stats">
+            <div>
+              <svg><use href="#clock" /></svg><span>Delivery ETA</span><strong id="eta">—</strong>
+            </div>
+            <div>
+              <svg><use href="#rider" /></svg><span>Rider</span><strong id="rider">Unassigned</strong>
+            </div>
+            <div>
+              <svg><use href="#signal" /></svg><span>Live stream</span
+              ><strong id="stream">Standby</strong>
+            </div>
+          </div>
+        </section>
+        <section class="card timeline">
+          <div class="cardhead">
+            <h2>Order journey</h2>
+            <span id="state" class="badge">Preview</span>
+          </div>
+          <div class="receipt">
+            <span class="meal"
+              ><svg><use href="#bag" /></svg
+            ></span>
+            <div><strong>2 × Masala dosa</strong><small id="order">Rasa Kitchen</small></div>
+            <strong>₹240</strong>
+          </div>
+          <ol id="steps">
+            <li><b>Order placed</b><small>Customer checkout</small><time></time></li>
+            <li><b>Payment verified</b><small>Signed webhook</small><time></time></li>
+            <li><b>Kitchen accepted</b><small>Preparing the order</small><time></time></li>
+            <li><b>Ready for pickup</b><small>Finding a nearby rider</small><time></time></li>
+            <li><b>Rider assigned</b><small>Offer accepted</small><time></time></li>
+            <li><b>Out for delivery</b><small>Tracking rider location</small><time></time></li>
+            <li><b>Delivered</b><small>Rider slot released</small><time></time></li>
+          </ol>
+        </section>
+      </div>
+      <section class="card support">
+        <div class="supportRow">
+          <div class="bubble">
+            <svg><use href="#message" /></svg>
+          </div>
+          <div>
+            <h2>Order support</h2>
+            <p id="hint">Run a delivery to ask about its progress.</p>
+          </div>
+          <div class="questions">
+            <button disabled>Where is my order?</button><button disabled>Why is it late?</button>
+          </div>
+        </div>
+        <p id="answer" aria-live="polite" hidden></p>
+      </section>
+      <details class="card">
+        <summary>Event stream <span id="eventCount">0 events</span></summary>
+        <pre id="events">Live JSON snapshots will appear when the delivery starts.</pre>
+      </details>
+      <footer>
+        Tomato Live <span>·</span> Developer sandbox
+        <a href="/openapi.json"
+          >OpenAPI JSON <svg><use href="#arrow" /></svg
+        ></a>
+      </footer>
+    </main>
+  </body>
+</html>
